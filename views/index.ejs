@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+</head>
+
+<body class="bg-zinc-900 text-white">
+    <div class="p-10">
+        <form action="/create" method="post">
+            <div class="flex flex-col gap-y-[30px]">
+                <input type="text" placeholder="Enter the title here:" class="p-2 border-2 border-white" name="title">
+                <textarea class="p-2 border-2 border-white resize-none"
+                    placeholder="Enter the details here:" name="details"></textarea>
+                <input type="submit" class="p-4 bg-blue-500 font-bold">
+            </div>
+        </form>
+    </div>
+
+    <div class="p-10 flex flex-wrap gap-[20px]">
+        <% if(files.length > 0){ %>
+            <% files.forEach (function(val){ %>
+            <div class="p-3 w-[300px] bg-blue-500">
+            <h1 class="font-bold text-black"><%= val %></h1>
+            <a href="">See more</a>
+        </div>
+        <% }) %>
+        <% } else{ %>
+            <h1>no tast has been added</h1>
+        <% } %>
+        
+        
+    </div>
+</body>
+
+</html>
